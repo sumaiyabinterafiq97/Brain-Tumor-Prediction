@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Update Patient Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"> 
+
+<link rel="stylesheet" type="text/css" href="style.css">
+
+</head>
+<style>
+  
+/*Login Form styling */
+
+body {
+background: linear-gradient(90deg, rgb(119, 221, 241) 18%, rgb(104, 190, 255) 41%, rgb(83, 155, 242) 65%, rgb(87, 89, 224) 87%);
+font-family: 'Montserrat', sans-serif;
+box-sizing: border-box;
+}
+
+.container {
+position: absolute;
+transform: translate(-50%,-50%);
+top: 50%;
+left: 50%;
+}
+
+form {
+height: 520px;
+padding: 3em;
+border-radius: 20px;
+background: rgba(255,255,255,0.3);
+backdrop-filter: blur(10px);
+box-shadow: 20px 20px 40px -6px rgba(0,0,0,0.2);
+text-align: center;
+}
+
+p {
+font-weight: 800;
+color: #fff;
+opacity: 0.7;
+font-size: 2rem;
+margin-top: 0;
+margin-bottom: 60px;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+input {
+background: transparent;
+width: 220px;
+font-size: 0.9em;
+color: #fff;
+padding: 1em;
+margin-bottom: 2em;
+font-weight: 500;
+border: none;
+border-radius: 50px;
+box-shadow: 4px 4px 30px rgba(0,0,0,0.2);
+}   
+
+input[type="email"]:focus ,
+input[type="password"]:focus {
+ box-shadow: 2px 2px 40px 5px rgba(0,0,0,0.2);
+ outline: none;
+}     
+input::placeholder {
+color: #fff;
+font-weight: 400;
+}
+input:hover {
+
+/* cursor: pointer; */
+background: rgb(83, 88, 242);
+color: rgb(253, 251, 251);
+}
+input[type="submit"] {
+margin-top: 10px;
+width: 150px;
+font-size: 1rem;
+cursor: pointer;
+color: black;
+font-weight: bold;
+}
+
+
+
+.drop {
+background: rgba(255,255,255,0.3);
+backdrop-filter: blur(10px);
+border-radius: 10px;
+border-left: 1px solid rgba(255,255,255,0.3);
+border-top: 1px solid rgba(255,255,255,0.3);
+box-shadow: 10px 10px 60px -8px rgba(0,0,0,0.2);
+position: absolute;
+}
+.drop-1 {
+height: 70px;
+width: 70px;
+top: -15px;
+left: -35px;
+}
+
+.drop-2 {
+height: 80px;
+width: 80px;
+bottom: -30px;
+right: -30px;
+z-index: -1;
+}
+
+.drop-3 {
+height: 100px;
+width: 100px;
+bottom: 130px;
+right: -65px;
+z-index: -1;
+}
+
+.drop-4 {
+height: 120px;
+width: 120px;
+top: -60px;
+right: -70px;
+}
+
+.drop-5 {
+height: 80px;
+width: 80px;
+bottom: 310px;
+left: -240px;
+z-index: -1;
+}
+.drop-6 {
+height: 80px;
+width: 80px;
+bottom: 180px;
+left: -60px;
+}
+.drop-7 {
+height: 150px;
+width: 150px;
+bottom: 50px;
+left: -300px;
+
+}
+.drop-8 {
+height: 130px;
+width: 130px;
+bottom: 200px;
+left: 530px;
+}
+
+.success-message{
+	color: #fff;
+	
+	font-size: large;
+}
+
+
+</style>
+<body>
+
+<div class="container">
+  <form method="POST" action="/p_updateProfile">
+    <p>Update Personal Information</p>
+    {% if success_message %}
+    <p class="success-message">{{ success_message }}</p>
+  {% endif %}
+    <input type="email" name="Email" value="" placeholder="Update Email" ><br>
+
+    <input type="text" type="text" name="Phone" value="" placeholder="Update Phone Number"><br>
+
+    <input type="text" type="text" name="Age" value="" placeholder="Update Age" ><br>
+    
+    <input type="password" name="Password" value="" placeholder="Update Password" ><br>
+
+    <input class="button" type="submit" value="Update" /><br>
+  </form>
+
+  <div class="drops">
+    <div class="drop drop-1"></div>
+    <div class="drop drop-2"></div>
+    <div class="drop drop-3"></div>
+    <div class="drop drop-4"></div>
+    <div class="drop drop-5"></div>
+    <div class="drop drop-6"></div>
+    <div class="drop drop-7"></div>
+    <div class="drop drop-8"></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Animated Login Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- 
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.11.1/dist/full.min.css" rel="stylesheet" type="text/css" />
+<script src="https://cdn.tailwindcss.com"></script> -->
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css?family=Poppins');
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'poppins', sans-serif;
+    background: linear-gradient(90deg, rgb(119, 221, 241) 18%, rgb(104, 190, 255) 41%, rgb(83, 155, 242) 65%, rgb(87, 89, 224) 87%);
+}
+.container{
+    width: 600px;
+    height: 800px;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.avatar {
+  vertical-align: middle;
+  width: 300px;
+  height: 300px;
+  /* border-radius: 50%; */
+}
+form .user-box{
+    position: relative;
+    margin-top: 10px;
+}
+form .user-box input{
+    width: 100%;
+    padding: 10px 0;
+    color: #555;
+    background: transparent;
+    font-size: 16px;
+    margin-bottom: 30px;
+    border: none;
+    outline: none;
+    border-bottom: 2px solid #ccc;
+}
+form .user-box input:focus{
+    border-bottom: 2px solid indigo;
+}
+form .user-box label{
+    position: absolute;
+    top: 10px;
+    left: 0;
+    font-size: 16px;
+    color: #555;
+    pointer-events: none;
+    transition: all .5s ease;
+}
+form .user-box input:focus ~ label,
+form .user-box input:valid ~ label{
+    top: -15px;
+    left: 0;
+    color: indigo;
+    font-size: 14px;
+    font-weight: bold;
+}
+form a{
+    font-size:large;
+    float: right;
+    margin-top: 20px;
+}
+span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+label{
+    padding: 5px 5px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+span label:hover{
+    opacity: .9;
+}
+.social{
+    margin-top: 60px;
+    cursor: pointer;
+}
+.heading{
+    width: 100%;
+    color: indigo;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-around;
+}
+hr{
+    height: 3px;
+    background: indigo;
+    width: 30%;
+}
+.icons{
+    font-size: 26px;
+    justify-content: space-around;
+    align-items: center;
+    display: flex;
+    margin-top: 20px;
+    color: indigo;
+}
+
+h2{
+    text-align: center;
+   
+}
+
+.button{
+    width: 40%;
+	height: 40px;
+	
+	justify-content: center;
+	
+	
+	background: #ffffff;
+	margin-right: 50px;
+  color: #000000;
+	font-size: 1em;
+	font-weight: bold;
+
+	outline:auto;
+	border: none;
+	border-radius: 5px;
+	transition: .2s ease-in;
+	cursor: pointer;
+	padding: 10px 15px;
+	transition: all 0.4s ease-in-out;
+	border:#000;
+}
+.button:hover{
+
+background: #b0bed1;
+border-color: #0e0d0d;
+
+backdrop-filter: blur(9px);
+
+}
+
+</style>
+<body>
+    <div class="container">
+        
+        <form action="/detection" method="POST" enctype="multipart/form-data">
+            <h2>Brain Tumor Detection</h2>
+            <div class="user-box">
+                <input type="text" name="Patient_Name" required>
+                <label>Patient Name</label>
+            </div>
+            <div class="user-box">
+                <input type="text" name="Age" required>
+                <label>Age</label>
+            </div>
+            <div class="user-box">
+                <input type="text" name="Gender" required>
+                <label>Gender</label>
+            </div>
+            <div class="predict">
+                <div class="input-field">
+                    <label>Upload MRI Image</label>
+                    <br><br>
+                    <input class="button" type="file" name="imagefile" >
+            <input class="button"type="submit" value="Predict Image" >
+            </div>
+            <br>
+                <div >
+                  
+                        
+                            {% if image_path %}
+                          
+                          <img src="{{ image_path }}" alt="Avatar" class="avatar">
+                          {% endif %}
+                       
+                          <center>
+                            <h2>The patient has: </h2>
+                            <h3>{{ prediction }}</h3>
+                        </center>
+                    
+                   
+
+                    <br>
+                    <h3> <a href="/"> Go Back to Home Page</a></h3>
+                    
+                </div>
+            </div>
+         
+            
+        </form>
+        
+    </div>
+    
+</body>
+</html>
+
+                    <!-- {% if prediction %}
+                    <h2>The patient has: {{prediction}} </h2>
+                    {% endif %} -->
+<!-- <div class="input-field">
+                    <label>Upload MRI Image</label>
+                    <input type="file" name="my_image" accept="static/*" required>
+                </div>
+
+                <button type="submit" class="btn">Predict</button>
+                {% if prediction %}
+  <img src="{{img_path}}" height="400px" width="400px">
+	<h2> Your Prediction   : <i> {{prediction}} </i></h2>
+
+	{% endif %} -->

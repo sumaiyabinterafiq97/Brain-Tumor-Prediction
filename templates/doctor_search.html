@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Doctor Search</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+    <style>
+        *,
+        :before,
+        :after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url("/static/doctor_table.jpg");
+            background-size: cover;
+            font-family: 'Jost', sans-serif;
+            background-color: rgb(217, 235, 250);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-toggle {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            width: 3.5rem;
+            height: 3.5rem;
+            background: #f9f7f7;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            outline: none;
+            transition: background-color 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .search-toggle:hover {
+            background-color: rgb(61, 121, 234);
+        }
+
+        .search-toggle::before {
+            content: '\1F50D';
+            /* Unicode for magnifying glass icon */
+            font-size: 1.5rem;
+        }
+
+        .search-toggle span {
+            display: block;
+            width: 50%;
+            height: 2px;
+            background: #fff;
+            position: absolute;
+            top: calc(50% - 1px);
+            left: calc(50% - 25%);
+            transition: transform 0.3s ease;
+        }
+
+        .search-toggle span:nth-child(1) {
+            transform-origin: left;
+        }
+
+        .search-toggle span:nth-child(2) {
+            transform-origin: right;
+        }
+
+        .search-toggle.active span:nth-child(1) {
+            transform: rotate(-45deg);
+        }
+
+        .search-toggle.active span:nth-child(2) {
+            transform: rotate(45deg);
+        }
+
+        .search-input {
+            width: 0;
+            padding-right: 4rem;
+            overflow: hidden;
+            transition: width 0.3s ease;
+            border: none;
+            /* Remove border */
+            background: none;
+            /* Remove background */
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-indigo-400 fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">Home</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Doctor</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Patient</a>
+                    </li>
+                </ul>
+            </div> -->
+        </div>
+    </nav>
+
+    <div class="container mt-5 pb-5 pt-5 search-container">
+
+        <div class="row ">
+            <div class="offset-md-3 col-md-6 position-relative">
+                <input type="search" class="form-control search-input" id="search" placeholder="Live Searching.....">
+                <button class="search-toggle" id="toggle">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <h3 id="error" class="text-center mt-3"></h3>
+
+        <div class="row ">
+            <div class="offset-md-1 col-md-10 ">
+
+                <table class="table table-bordered border-primary table-hover mt-5 text-capitalize" id="mytable">
+                    <thead class="bg-indigo-400 text-white fw-bold">
+                        <tr>
+                            <td>ID</td>
+                            <td>UserName</td>
+                            <td>Full_Name</td>
+                            <td>Email</td>
+                            <td>Gender</td>
+                            <td>Phone</td>
+                            <td>Specialist</td>
+                            <td>Treatments</td>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var array = [
+            {
+                id: "128",
+                username: "Aminur",
+                full_name: "Dr. Aminur Rahman",
+                email: "quazi.mohammad@gmail.com",
+                gender: "Male",
+                phone: "+8801766662606",
+                specialist: "Brain, Nerve & Neurology Specialist",
+                treatments: "Brain Tumors, Neurological Disorders, Neurological"
+            },
+            {
+                id: "136",
+                username: "Sharif",
+                full_name: "Prof. Dr. Sharif Uddin Khan ",
+                email: "sharif.khan@gmail.com",
+                gender: "Male",
+                phone: "+8809606063030",
+                specialist: "Neurology & Stroke Specialist",
+                treatments: "Brain Tumors, Neurological Disorders, Neurological"
+            },
+            {
+                id: "140",
+                username: "Gias",
+                full_name: "Prof. Dr. Kazi Gias Uddin Ahmed ",
+                email: "gias.ahmed@gmail.com",
+                gender: "Male",
+                phone: "+8809613787805",
+                specialist: "Neurology (Brain, Nerve, Headache, Migraine, Strok",
+                treatments: "Brain Tumors, Neurological Disorders, Neurological"
+            },
+            {
+                id: "154",
+                username: "Abdul",
+                full_name: "Dr. Md. Abdul Alim Nadim ",
+                email: "abdul.nadim@gmail.com",
+                gender: "Male",
+                phone: "+8809610009614",
+                specialist: "Neurology (Brain, Spine, Nerve, Headache, Migraine",
+                treatments: "Brain Tumors, Neurological Disorders, Neurological"
+            },
+            {
+                id: "188",
+                username: "Sumaiya",
+                full_name: "Sumaiya Binte Rafiq ",
+                email: "sumaia2009@gmail.com",
+                gender: "Female",
+                phone: "+880961067457",
+                specialist: "Neurology",
+                treatments: "Brain Tumors, Neurological Disorders, Neurological"
+            }
+        ];
+
+        function renderTable(data) {
+            var tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = "";
+            data.forEach(function (item) {
+                var row = document.createElement("tr");
+                row.innerHTML = `<td>${item.id}</td><td>${item.username}</td><td>${item.full_name}</td><td>${item.email}</td><td>${item.gender}</td><td>${item.phone}</td><td>${item.specialist}</td><td>${item.treatments}</td>`;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function filterData(searchTerm) {
+            return array.filter(function (item) {
+                return (
+                    item.id.includes(searchTerm) ||
+                    item.username.includes(searchTerm) ||
+                    item.full_name.toLowerCase().includes(searchTerm) ||
+                    item.email.includes(searchTerm) ||
+                    item.gender.includes(searchTerm) ||
+                    item.phone.includes(searchTerm) ||
+                    item.specialist.toLowerCase().includes(searchTerm) ||
+                    item.treatments.includes(searchTerm)
+                );
+            });
+        }
+
+        function showFilteredData(searchTerm) {
+            var filteredData = filterData(searchTerm);
+            if (filteredData.length === 0) {
+                document.getElementById("error").innerHTML = `<span class='text-danger'>Not Found!</span>`;
+            } else {
+                document.getElementById("error").innerHTML = "";
+            }
+            renderTable(filteredData);
+        }
+
+        showFilteredData("");
+
+        document.getElementById("search").addEventListener("keyup", function () {
+            var searchTerm = this.value.trim().toLowerCase();
+            showFilteredData(searchTerm);
+        });
+
+        // Toggle button functionality
+        var toggleButton = document.getElementById("toggle");
+        toggleButton.addEventListener("click", function () {
+            this.classList.toggle("active");
+            var searchInput = document.getElementById("search");
+            if (this.classList.contains("active")) {
+                searchInput.style.width = "100%";
+                searchInput.focus();
+            } else {
+                searchInput.style.width = "0";
+            }
+        });
+
+        function renderTable(data) {
+            var tableBody = document.getElementById("tableBody");
+            tableBody.innerHTML = "";
+            data.forEach(function (item) {
+                var row = document.createElement("tr");
+                row.innerHTML = `
+            <td>${item.id}</td>
+            <td>${item.username}</td>
+            <td>${item.full_name}</td>
+            <td>${item.email}</td>
+            <td>${item.gender}</td>
+            <td>${item.phone}</td>
+            <td>${item.specialist}</td>
+            <td>${item.treatments}</td>
+            
+        `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Function to show details when "See More" button is clicked
+        function showDetails(doctorId) {
+            // You can implement your logic here to display more details about the doctor based on the ID
+            alert("Implement logic to show more details for doctor with ID: " + doctorId);
+        }
+
+    </script>
+
+</body>
+
+</html>
